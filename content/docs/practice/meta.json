@@ -7,6 +7,8 @@
     "config",
     "advanced",
     "geyser",
-    "subdomain"
+    "subdomain",
+    "discord-bot",
+    "directadmin"
   ]
 }

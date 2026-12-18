@@ -1,0 +1,65 @@
+---
+title: Minecraft 伺服器開不起來
+description: 伺服器啟動失敗、開了又自己關掉或反覆重啟時，依主控台訊息找出原因。
+icon: PowerOff
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+
+伺服器開不起來時，原因幾乎都會寫在**主控台**裡。按下啟動後看主控台最後幾十行，找到下面表格裡的關鍵字，就能知道問題出在哪裡。
+
+## 先看主控台
+
+<Steps>
+<Step>
+**按下啟動，等它停下來**
+在控制面板按「啟動」，等伺服器變回離線或停在某一行不動。
+</Step>
+<Step>
+**往上找錯誤訊息**
+從最後一行往上找含有 `ERROR`、`Exception`、`Caused by`、`Error:` 的行。最重要的通常是**第一個**出現的錯誤，後面的常常只是連帶產生的。
+</Step>
+<Step>
+**對照下面的常見原因**
+如果是崩潰，伺服器的 `crash-reports` 資料夾也會留下崩潰報告，裡面有更完整的說明。
+</Step>
+</Steps>
+
+## 常見原因
+
+| 主控台出現 | 原因 | 怎麼處理 |
+|---|---|---|
+| `You need to agree to the EULA` | 還沒同意 Minecraft EULA | 閱讀 [Minecraft EULA](https://aka.ms/MinecraftEULA)，同意後把 `eula.txt` 改成 `eula=true` 再啟動 |
+| `Unable to access jarfile` | 找不到啟動用的 jar 檔 | 參考[找不到 Jar](/docs/debug/nojar) |
+| `could not open unix_args.txt` | Forge／NeoForge 的版本欄位格式錯誤，核心沒有裝好 | 修正版本格式後重新安裝，見[安裝整合包與地圖](/docs/practice/install/modpack) |
+| `UnsupportedClassVersionError`、`class file version`、「requires Java 21」之類 | Java 版本和伺服器版本或插件不相容 | 到[啟動設定](/docs/panel/config/startup)換成對應的 Java 版本 |
+| `invalid dist DEDICATED_SERVER`、`net/minecraft/client` | 放進了只能在玩家電腦執行的客戶端模組 | 從錯誤訊息找出模組名稱，把它移出 `mods` |
+| `Missing or unsupported mandatory dependencies`、`requires ... mod` | 缺少前置模組，或模組版本和載入器不合 | 依訊息補上前置模組，或換成對應版本 |
+| `Missing data pack`、`Failed to load datapacks` | 世界需要的模組或資料包沒有放齊 | 確認 `mods` 與資料包都放好了 |
+| 退出代碼 `137`、`記憶體不足: true`、`OutOfMemoryError` | 使用的記憶體超過方案上限 | 減少模組或插件、縮小預載範圍，或[升級方案](/docs/store/services/upgrade) |
+| 換了核心（例如 Fabric 改 NeoForge）後開不起來 | 舊核心的模組和新核心不相容 | 換成新核心對應的模組，或移除舊模組 |
+| 剛改過設定檔後就開不起來 | 設定檔語法錯誤 | 從錯誤訊息找到設定檔名稱，改回原本的內容 |
+
+<Callout type="info">
+**只看到「Can't keep up!」不代表當機**
+`Can't keep up! Is the server overloaded?` 是伺服器處理不過來時的警告，會造成卡頓，但通常不是伺服器關掉的原因。伺服器自己重啟時，要找重啟前最後出現的錯誤訊息。
+</Callout>
+
+## 啟動後馬上又離線
+
+按下啟動後顯示「啟動中」，接著又變回離線，最常見的原因是：
+
+1. **還沒同意 EULA**：主控台會出現 `You need to agree to the EULA`，照上表處理。
+2. **啟動設定的版本或核心不對**：剛切換版本、核心或整合包時最常發生，回頭檢查[啟動設定](/docs/panel/config/startup)。
+3. **檔案還在上傳或解壓縮**：檔案不完整時伺服器讀不到，等上傳完成再啟動。
+
+## 還是找不到原因
+
+請在 Discord 開啟**售後服務**客服單，並附上：
+
+- 主控台從按下啟動到停止的完整內容（或崩潰報告）
+- 最近做過的改動，例如安裝了什麼模組、插件，改了哪個設定
+- 伺服器使用的核心與版本
+
+這些資訊能讓客服更快判斷問題。

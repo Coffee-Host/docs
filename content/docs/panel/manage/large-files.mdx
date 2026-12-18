@@ -14,7 +14,7 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 | 方式 | 適合 | 說明 |
 |---|---|---|
 | 控制面板上傳 | 幾十 MB 以內的單一檔案 | 最簡單，但大檔案容易很慢或中斷，也不能直接上傳整個資料夾 |
-| [SFTP](/docs/panel/common/sftp) | 大型檔案、整個資料夾、大量小檔案 | 速度與穩定度都比較好，斷線可以續傳 |
+| [SFTP](/docs/panel/common/sftp) | 大型檔案、整個資料夾、大量小檔案 | 速度與穩定度都比較好，斷線可以續傳（Discord 機器人主機不提供 SFTP） |
 | 先壓縮成一個檔案再上傳 | 上千個小檔案（例如 mods、存檔） | 一個大檔案比上千個小檔案快得多，上傳後在面板解壓縮 |
 
 <Callout type="info">
@@ -68,4 +68,3 @@ SFTP 的連線資訊與設定步驟請參考 [SFTP](/docs/panel/common/sftp)。�
 
 上傳或解壓縮期間請先關閉伺服器，完成後再啟動，避免伺服器在檔案還不完整時讀取。
 
-{/* 待擁有者確認：Discord 機器人主機（US-Bot）是否提供 SFTP，歷史客服單的說法不一致，本頁未提及。 */}

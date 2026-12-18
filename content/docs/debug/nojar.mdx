@@ -35,7 +35,7 @@ container@coffeehost~ Server marked as offline...
 ### 診斷問題
 
 <Callout type="info">
-在上述繁雜的啟動日誌中，請注意這行關鍵錯誤訊息：  
+啟動日誌裡最關鍵的是這一行：  
 `Error: Unable to access jarfile server.jar`  
 這句話明確表示伺服器啟動程序在嘗試執行 `server.jar` 時失敗，因為該檔案不存在於根目錄，或是檔案名稱與啟動指令不符。
 </Callout>
@@ -66,6 +66,6 @@ container@coffeehost~ Server marked as offline...
 </Steps>
 
 <Callout type="warn">
-**最佳實踐**  
+**建議**  
 為了避免日後混淆，建議您在手動上傳核心時，直接將該檔案重新命名為 `server.jar`，這樣就能維持預設的啟動設定而無須額外修改參數。
 </Callout>

@@ -8,7 +8,7 @@ import { Callout } from "fumadocs-ui/components/callout";
 import { Step, Steps } from "fumadocs-ui/components/steps";
 
 <Callout title="什麼是 WorldGuard？">
-WorldGuard 是最強大的**區域保護插件**，可以保護特定區域不被破壞、設定各種規則（如禁止 PVP、禁止怪物生成等），是幾乎所有伺服器的必備插件！
+WorldGuard 是常用的**區域保護插件**，可以保護特定區域不被破壞，並設定各種規則（例如禁止 PVP、禁止怪物生成）。
 </Callout>
 
 # 為什麼需要 WorldGuard？
@@ -127,7 +127,7 @@ WorldGuard 需要 **WorldEdit** 才能運作，請確保兩個插件都已安裝
     /rg addowner myhouse Steve
     ```
 
-    擁有者可以在區域內建築和破壞方塊。
+    擁有者可以在區域內建築，也能管理這個區域。
 
     </Step>
 
@@ -139,7 +139,7 @@ WorldGuard 需要 **WorldEdit** 才能運作，請確保兩個插件都已安裝
     /rg addmember 區域名稱 玩家名稱
     ```
 
-    成員擁有比擁有者更少的權限，通常只能使用門、按鈕等。
+    成員可以在區域內建築與互動；擁有者除此之外還能管理區域，例如新增或移除成員、修改旗標。
 
     </Step>
 
@@ -173,11 +173,11 @@ WorldGuard 需要 **WorldEdit** 才能運作，請確保兩個插件都已安裝
 
 ### 實用範例
 
-**保護出生點（禁止破壞、PVP、爆炸）：**
+**保護出生點（禁止 PVP、怪物與爆炸）：** 區域建立後，非成員本來就不能在裡面建築或破壞方塊。
 ```
 /rg flag spawn pvp deny
 /rg flag spawn mob-spawning deny
-/rg flag flag spawn creeper-explosion deny
+/rg flag spawn creeper-explosion deny
 /rg flag spawn tnt deny
 /rg flag spawn greeting &a歡迎來到出生點！
 ```
@@ -225,9 +225,9 @@ WorldGuard 需要 **WorldEdit** 才能運作，請確保兩個插件都已安裝
 | `/rg remove <名稱>` | 刪除區域 |
 | `/rg list` | 列出所有區域 |
 | `/rg info <名稱>` | 查看區域資訊 |
-| `/rg addowner <區域> <玩家>` | 添加擁有者 |
+| `/rg addowner <區域> <玩家>` | 新增擁有者 |
 | `/rg removeowner <區域> <玩家>` | 移除擁有者 |
-| `/rg addmember <區域> <玩家>` | 添加成員 |
+| `/rg addmember <區域> <玩家>` | 新增成員 |
 | `/rg removemember <區域> <玩家>` | 移除成員 |
 | `/rg flag <區域> <旗標> <值>` | 設定旗標 |
 | `/rg select <區域>` | 重新選取已存在的區域 |

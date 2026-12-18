@@ -1,13 +1,13 @@
 ---
 title: Geyser
-description: 使用 Geyser 讓基岩板玩家也能跟 Java 玩家共同遊玩！
+description: 使用 Geyser 讓基岩版玩家也能和 Java 版玩家一起遊玩。
 icon: Cable
 ---
 
 import { Callout } from "fumadocs-ui/components/callout";
 import { Step, Steps } from "fumadocs-ui/components/steps";
 
-<Callout title="連線方式">基岩版請使用 `udp.cfh.tw + <端口>` 連線 ！</Callout>
+<Callout title="連線方式">基岩版玩家的伺服器位址填 `udp.cfh.tw`，連接埠填您伺服器的連接埠。</Callout>
 
 # 如何架設 Geyser
 
@@ -22,9 +22,9 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
 
     <Step>
 
-    ### 將插件放入 `/home/container/plugins`
+    ### 將插件放入 `plugins` 資料夾
 
-    放完插件後重啟伺服器後，會發現多了一個 `Geyser-Spigot` 資料夾。
+    放好插件後重新啟動伺服器，會多出一個 `Geyser-Spigot` 資料夾。
 
     </Step>
 
@@ -32,7 +32,7 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
 
     ### 打開 Geyser-Spigot 資料夾裡面的 config.yml
 
-    將第 23 行的 `clone-remote-port` 從 `false` 調整為 `true`
+    找到 `clone-remote-port`，把它從 `false` 改成 `true`，讓基岩版使用和 Java 版相同的連接埠。
 
     ![圖片](/images/practice/geyser/config.png)
 
@@ -48,22 +48,22 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
 
 </Steps>
 
-# 利用 Floodgate 使未購買電腦版的玩家直接加入伺服器
+# 使用 Floodgate 讓沒有 Java 版帳號的玩家也能加入
 
 <Steps>
 	<Step>
   
 	### 下載 Floodgate 插件
 
-    到 [**Floodgate 下載介面**](https://geysermc.org/download) 下載 Geyser，選擇您要的版本並安裝（以 Spigot/Paper 示範）。
+    到 [**Floodgate 下載介面**](https://geysermc.org/download) 下載 Floodgate，選擇和伺服器相符的版本（以 Spigot/Paper 示範）。
 
     </Step>
 
     <Step>
 
-    ### 將插件放入 `/home/container/plugins`
+    ### 將插件放入 `plugins` 資料夾
 
-    放完插件後重啟伺服器即可。
+    放好插件後重新啟動伺服器即可。
     </Step>
 
 </Steps>

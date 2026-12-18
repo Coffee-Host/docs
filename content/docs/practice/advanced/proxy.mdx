@@ -8,7 +8,7 @@ import { Callout } from "fumadocs-ui/components/callout";
 import { Step, Steps } from "fumadocs-ui/components/steps";
 
 <Callout title="什麼是群組伺服器？">
-群組伺服器（又稱 Proxy 伺服器）可以將多個 Minecraft 伺服器連接在一起，玩家可以在不同伺服器間無縫切換。大型伺服器如 Hypixel 就是使用這種架構！
+群組伺服器（Proxy）可以把多個 Minecraft 伺服器串在一起，玩家用同一個位址連線，就能在大廳、生存服、小遊戲服之間切換。
 </Callout>
 
 # 群組伺服器架構
@@ -20,7 +20,7 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
               ┌─────────────────┐
               │   Proxy 伺服器   │
               │ (Velocity/Bungee)│
-              │    Port: 25565   │
+              │ 玩家連這台的位址 │
               └────────┬────────┘
                        │
        ┌───────────────┼───────────────┐
@@ -29,7 +29,7 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
 ┌────────────┐  ┌────────────┐  ┌────────────┐
 │   大廳      │  │  生存服     │  │  小遊戲服  │
 │   Lobby    │  │  Survival  │  │   Games   │
-│ Port:25566 │  │ Port:25567 │  │ Port:25568│
+│ 位址:連接埠 │  │ 位址:連接埠 │  │ 位址:連接埠│
 └────────────┘  └────────────┘  └────────────┘
 ```
 
@@ -44,7 +44,11 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
 | 推薦度 | ⭐⭐⭐⭐⭐ | ⭐⭐⭐ |
 
 <Callout type="info">
-**推薦使用 Velocity**，它是由 Paper 團隊開發的新一代 Proxy，效能和安全性都優於 BungeeCord。
+**推薦使用 Velocity**，由 Paper 團隊開發，效能與安全性都比 BungeeCord 好。
+</Callout>
+
+<Callout type="warn" title="在超大咖託管架設時">
+Proxy 和每個子伺服器都是**各自獨立的伺服器**（各買一個方案），各自有自己的連線位址與連接埠。設定裡的子伺服器位址要填控制面板上顯示的「位址:連接埠」，不能填 `127.0.0.1`。
 </Callout>
 
 # Velocity 安裝教學
@@ -62,12 +66,7 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
 
     ### 建立 Proxy 伺服器
 
-    在主機面板建立一個新的伺服器，選擇 **Velocity** 類型。
-
-    或手動建立：
-    1. 建立新資料夾
-    2. 放入 `velocity-xxx.jar`
-    3. 建立啟動腳本
+    另外準備一台伺服器（另一個方案）當作 Proxy，在「啟動設定」把核心切換成 **Velocity**；沒有 Velocity 可選時，可以把下載的 `velocity-xxx.jar` 上傳並把啟動 Jar 檔改成它。
 
     </Step>
 
@@ -84,11 +83,11 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
     ### 設定 velocity.toml
 
     ```toml
-    # 綁定位址和連接埠（玩家連線用）
-    bind = "0.0.0.0:25565"
+    # 綁定位址和連接埠：連接埠要用這台伺服器在面板上分配到的連接埠
+    bind = "0.0.0.0:<這台伺服器的連接埠>"
 
-    # 顯示的 MOTD
-    motd = "&a我的群組伺服器"
+    # 顯示的 MOTD（Velocity 使用 MiniMessage 格式，不是 & 色碼）
+    motd = "<green>我的群組伺服器"
 
     # 最大玩家數
     show-max-players = 100
@@ -100,10 +99,10 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
     player-info-forwarding-mode = "modern"
 
     [servers]
-    # 定義各個子伺服器
-    lobby = "127.0.0.1:25566"
-    survival = "127.0.0.1:25567"
-    games = "127.0.0.1:25568"
+    # 定義各個子伺服器：填各伺服器在面板上的「位址:連接埠」
+    lobby = "<大廳的位址>:<連接埠>"
+    survival = "<生存服的位址>:<連接埠>"
+    games = "<小遊戲服的位址>:<連接埠>"
 
     # 預設伺服器（玩家連線後進入）
     try = ["lobby"]
@@ -188,15 +187,9 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
 /server games
 ```
 
-## 使用插件傳送
+## 使用選單傳送
 
-可以使用 GUI 選單讓玩家選擇伺服器：
-
-| 插件 | 平台 | 說明 |
-|------|------|------|
-| [HubBasics](https://github.com/4drian3d/HubBasics) | Velocity | 大廳功能 |
-| [ServerUtils](https://modrinth.com/plugin/serverutils) | Velocity | 伺服器管理工具 |
-| [VelocityServerSelector](https://github.com/hyperdefined/VelocityServerSelector) | Velocity | 伺服器選擇 GUI |
+在大廳伺服器用選單插件（例如 DeluxeMenus）做一個伺服器選單，點擊項目時執行連線到子伺服器的動作，玩家就不用記指令。
 
 ## 使用 BungeeCord API
 
@@ -223,23 +216,9 @@ player.sendPluginMessage(plugin, "BungeeCord", out.toByteArray());
 
 # 安全性建議
 
-## 1. 限制子伺服器連線
+## 1. 防止玩家繞過 Proxy 直接連子伺服器
 
-只允許 Velocity 連接子伺服器，防止玩家直接連線繞過驗證：
-
-**方法 A：使用防火牆**
-```bash
-# 只允許本機（Velocity）連線子伺服器
-iptables -A INPUT -p tcp --dport 25566:25568 -s 127.0.0.1 -j ACCEPT
-iptables -A INPUT -p tcp --dport 25566:25568 -j DROP
-```
-
-**方法 B：綁定本機位址**
-
-在子伺服器的 `server.properties` 設定：
-```properties
-server-ip=127.0.0.1
-```
+子伺服器關閉了正版驗證，如果玩家直接連到子伺服器，就可能冒用別人的名稱。只要照上面的步驟在子伺服器的 `paper-global.yml` 啟用 `proxies.velocity` 並填入相同的 secret，**沒有經過 Velocity 的連線都會被拒絕**，所以這一步一定要做。
 
 ## 2. 使用 Modern Forwarding
 
@@ -247,7 +226,7 @@ server-ip=127.0.0.1
 
 ## 3. 保護 forwarding.secret
 
-這個金鑰絕對不能洩漏！如果洩漏，惡意人士可能偽造玩家身份。
+這個金鑰不能外流；外流後別人可能偽造玩家身分連進子伺服器，發現外流請重新產生並更新所有子伺服器。
 
 # 常見問題
 
@@ -257,10 +236,8 @@ server-ip=127.0.0.1
 
 ## 插件資料不同步？
 
-使用 MySQL 資料庫儲存插件資料，讓所有伺服器共用同一個資料庫。
+插件資料要跨伺服器同步，需要讓所有伺服器連到同一個 MySQL 資料庫。我們目前不提供資料庫服務，需要時請使用外部的資料庫服務。
 
 ## 跨服聊天？
 
-使用跨服聊天插件：
-- [AdvancedServerList](https://modrinth.com/plugin/advancedserverlist)
-- [VentureChat](https://www.spigotmc.org/resources/venturechat.771/)
+使用支援 Proxy 的跨服聊天插件（安裝在 Velocity 上），讓不同子伺服器的玩家能互相聊天。

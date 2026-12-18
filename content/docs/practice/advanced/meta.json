@@ -1,5 +1,9 @@
 {
   "title": "進階教學",
   "icon": "FlaskConical",
-  "pages": ["performance", "database", "proxy", "automation"]
+  "pages": [
+    "performance",
+    "proxy",
+    "automation"
+  ]
 }

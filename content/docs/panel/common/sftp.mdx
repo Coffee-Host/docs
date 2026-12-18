@@ -4,7 +4,7 @@ description: 使用 SFTP 上傳伺服器檔案。
 icon: ArrowLeftRight
 ---
 
-控制面板的檔案管理僅供基礎使用，如需上傳大檔案或資料夾，就要使用 SFTP 來進行
+控制面板的檔案管理適合處理小檔案；要上傳大檔案或整個資料夾時，請使用 SFTP。
 
 import { Step, Steps } from "fumadocs-ui/components/steps";
 import { Tab, Tabs } from "fumadocs-ui/components/tabs";
@@ -13,7 +13,7 @@ import { Callout } from "fumadocs-ui/components/callout";
 <Steps>
 	<Step>
 	    ### 安裝客戶端
-        如果您的電腦尚未安裝 SFTP 客戶端，可參考 [此教學](https://winscp.net/eng/docs/lang:chs) 安裝 WinSCP
+        如果您的電腦尚未安裝 SFTP 客戶端，可以到 [WinSCP 官網](https://winscp.net/eng/download.php) 下載安裝（Windows）。Mac 可使用 Cyberduck 或 FileZilla。
     </Step>
     <Step>
         ### 取得連線資訊
@@ -44,7 +44,7 @@ import { Callout } from "fumadocs-ui/components/callout";
 	</Step>
 	<Step>
         ### 開始使用
-        成功連線後即可照一般管理檔案的邏輯上傳或下載檔案了
+        連線成功後，就可以像管理電腦上的資料夾一樣上傳或下載檔案。
         ![圖片](/images/panel/common/sftp/done.png)
 	</Step>
 </Steps>

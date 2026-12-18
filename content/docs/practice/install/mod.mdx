@@ -13,17 +13,17 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
 
 # 什麼是模組？
 
-模組（Mod）可以從根本上修改 Minecraft 的遊戲內容，添加新的物品、方塊、生物、維度等。與插件不同，**玩家也需要安裝相同的模組**才能連線到伺服器。
+模組（Mod）可以從根本上修改 Minecraft 的遊戲內容，加入新的物品、方塊、生物、維度等。與插件不同，**玩家也需要安裝相同的模組**才能連線到伺服器。
 
 ## 模組能做什麼？
 
 | 功能類別 | 說明 | 常見模組 |
 |----------|------|----------|
-| **新物品/方塊** | 添加數百種新物品和方塊 | 工業、科技、魔法模組 |
-| **新生物** | 添加新的怪物和動物 | Alex's Mobs、Ice and Fire |
-| **新維度** | 添加全新的世界可探索 | 暮色森林、天堂 |
+| **新物品/方塊** | 加入數百種新物品和方塊 | 工業、科技、魔法模組 |
+| **新生物** | 加入新的怪物和動物 | Alex's Mobs、Ice and Fire |
+| **新維度** | 加入新的維度可以探索 | 暮色森林、天堂 |
 | **遊戲機制** | 改變或增強遊戲玩法 | 匠魂、植物魔法 |
-| **效能優化** | 提升遊戲和伺服器效能 | Sodium、Lithium |
+| **效能優化** | 提升遊戲或伺服器效能 | Sodium（客戶端）、Lithium（伺服器） |
 | **輔助工具** | 合成表查詢、小地圖等 | JEI、JourneyMap |
 
 <Callout type="warn" title="重要提醒">
@@ -199,7 +199,7 @@ Minecraft 模組需要透過「模組載入器」來運行，主要有以下幾�
 | 模組名稱 | 載入器 | 功能說明 |
 |----------|--------|----------|
 | **Lithium** | Fabric | 伺服器效能大幅優化 |
-| **Starlight** | Forge/Fabric | 光照計算優化 |
+| **Starlight** | Forge/Fabric | 光照計算優化（1.20 以前的版本適用） |
 | **FerriteCore** | Forge/Fabric | 記憶體使用優化 |
 | **Chunky** | Forge/Fabric | 預生成區塊，減少卡頓 |
 
@@ -219,10 +219,10 @@ Minecraft 模組需要透過「模組載入器」來運行，主要有以下幾�
 | 模組包 | 類型 | 說明 |
 |--------|------|------|
 | All The Mods 9 | 綜合 | 包含各類模組的大型模組包 |
-| Create | 科技 | 機械自動化 |
+| Create: Above and Beyond | 科技 | 以機械動力（Create）為主的模組包 |
 | RLCraft | 生存 | 高難度生存挑戰 |
-| Pixelmon | 寶可夢 | 在 MC 中抓寶可夢 |
+| Pixelmon | 寶可夢 | 在 Minecraft 中收集寶可夢 |
 
 <Callout type="info">
-模組設定通常位於 `config` 資料夾中，您可以參考 [插件設定教學](/docs/practice/config/plugin) 的 YAML 格式說明來修改。
+要架整個模組包，請參考[安裝整合包與地圖](/docs/practice/install/modpack)。模組設定通常位於 `config` 資料夾，可以參考[插件設定教學](/docs/practice/config/plugin)的格式說明來修改。
 </Callout>

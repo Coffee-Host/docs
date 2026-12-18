@@ -9,7 +9,7 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
 import Image from "next/image";
 
 <Callout title="為什麼需要效能優化？">
-當伺服器的 TPS（Ticks Per Second）低於 20 時，玩家會感受到明顯的延遲。透過正確的設定，可以在不犧牲太多遊戲體驗的情況下大幅提升效能！
+伺服器的 TPS（Ticks Per Second）掉到 20 以下時，玩家就會感覺到卡頓。適當調整設定，可以在不太影響遊戲體驗的情況下改善效能。
 </Callout>
 
 # 了解伺服器效能
@@ -35,25 +35,16 @@ TPS（Ticks Per Second）代表伺服器每秒處理的遊戲刻數：
 
 ## 常見效能問題來源
 
-```
-效能消耗排名（通常情況）：
+1. 🏷️ **實體**：怪物、動物、掉落物、船、礦車等，數量越多越吃效能。
+2. 🧩 **紅石與漏斗**：大型紅石機器、大量漏斗。
+3. 🌍 **區塊載入與生成**：玩家跑圖時載入或生成新區塊。
+4. 🔌 **插件**：寫得不好的插件。
 
-1. 🏷️ 實體（Entity）     ████████████████████  40%
-   - 怪物、動物、掉落物、船、礦車等
-
-2. 🧩 紅石 / 漏斗        ██████████████        28%
-   - 紅石機器、大量漏斗
-
-3. 🌍 區塊載入           ████████████          24%
-   - 玩家移動時載入新區塊
-
-4. 🔌 插件               ████                   8%
-   - 效能差的插件
-```
+實際瓶頸每台伺服器都不同，請用下面的 Spark 找出真正的原因，再對症調整。
 
 # 使用 Spark 分析
 
-Spark 是最好用的效能分析插件，可以找出導致延遲的原因。
+Spark 是常用的效能分析插件，可以找出造成卡頓的原因。
 
 <Steps>
     <Step>
@@ -73,7 +64,7 @@ Spark 是最好用的效能分析插件，可以找出導致延遲的原因。
     /spark profiler start
     ```
 
-    約 30 分鐘後：
+    等卡頓發生一段時間（例如 5～10 分鐘）後：
     ```
     /spark profiler stop
     ```
@@ -103,41 +94,28 @@ Paper 提供許多效能優化選項，位於 `config/paper-world-defaults.yml`�
 ```yaml
 entities:
   spawning:
-    # 減少怪物生成數量（預設為 70）
-    monster-spawn-limit: 50
-
-    # 減少動物生成數量（預設為 10）
-    creature-spawn-limit: 8
-
-    # 減少水生生物
-    water-animal-spawn-limit: 3
-    water-ambient-spawn-limit: 10
-
-    # 減少環境生物（蝙蝠等）
-    ambient-spawn-limit: 1
-
+    spawn-limits:
+      # -1 代表沿用 bukkit.yml 的設定；數字越小生成越少
+      monster: 50
+      creature: 8
+      water_ambient: 10
+      ambient: 1
   behavior:
-    # 停用不必要的 AI（可能影響遊戲體驗）
+    # 不檢查箱子上的貓（停用後貓不會擋住箱子開啟）
     disable-chest-cat-detection: true
-
-    # 村民優化
-    tick-inactive-villagers: false
-
-  tracking-range-y:
-    enabled: true
 ```
 
 ## 區塊優化
 
 ```yaml
 chunks:
-  # 減少實體啟用範圍（預設 32）
+  # 每個區塊最多儲存幾個這類實體，避免大量經驗球、箭矢拖慢存檔
   entity-per-chunk-save-limit:
     experience_orb: 16
     arrow: 8
     ender_pearl: 8
 
-  # 自動儲存間隔（tick）
+  # 自動儲存間隔（tick；-1 代表沿用 bukkit.yml）
   auto-save-interval: 6000
 ```
 
@@ -148,7 +126,7 @@ hopper:
   # 禁用漏斗移動事件（大幅提升效能）
   disable-move-event: true
 
-  # 漏斗檢測間隔（tick）
+  # 目標容器滿了時，漏斗進入冷卻而不是每 tick 重試
   cooldown-when-full: true
 ```
 
@@ -163,7 +141,7 @@ hopper:
 ```yaml
 world-settings:
   default:
-    # 怪物合併範圍（合併後只計算一個實體）
+    # 掉落物與經驗球的合併範圍（合併後只算一個實體）
     merge-radius:
       exp: 6.0      # 經驗球
       item: 4.0     # 掉落物
@@ -181,19 +159,13 @@ world-settings:
       villagers: 16    # 村民
       flying-monsters: 32  # 飛行怪物
 
-    # 村民工作站檢測間隔
+    # 實體追蹤範圍（玩家在多遠的距離看得到實體）
     entity-tracking-range:
       players: 48
       animals: 48
       monsters: 48
       misc: 32
       other: 64
-
-    # 每 tick 最大生成數量
-    ticks-per:
-      animal-spawns: 400
-      monster-spawns: 1
-      autosave: 6000
 ```
 
 # Bukkit 效能設定
@@ -211,6 +183,7 @@ spawn-limits:
 chunk-gc:
   period-in-ticks: 600
 
+# 每隔幾 tick 嘗試生成一次（數字越大越少嘗試）
 ticks-per:
   animal-spawns: 400
   monster-spawns: 1
@@ -223,23 +196,7 @@ ticks-per:
 
 ## ClearLagg
 
-[ClearLagg](https://www.spigotmc.org/resources/clearlagg.68271/) 可以定期清理掉落物和實體。
-
-```yaml
-# plugins/ClearLagg/config.yml
-auto-removal:
-  enabled: true
-  interval: 300    # 每 300 秒（5 分鐘）清理一次
-
-  broadcast:
-    enabled: true
-    message: "&c[系統] 將在 60 秒後清理掉落物..."
-
-  remove:
-    items: true      # 清理掉落物
-    primed-tnt: true # 清理 TNT
-    falling-blocks: false
-```
+[ClearLagg](https://www.spigotmc.org/resources/clearlagg.68271/) 可以定期清理掉落物和實體，清理前可以先廣播提醒玩家。設定方式請參考插件頁面的說明，清理間隔不要設太短。
 
 ## CMI 清理功能
 

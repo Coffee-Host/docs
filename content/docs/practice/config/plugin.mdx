@@ -8,7 +8,7 @@ import { Callout } from "fumadocs-ui/components/callout";
 import { Step, Steps } from "fumadocs-ui/components/steps";
 
 <Callout title="什麼是插件設定檔？">
-幾乎所有插件都有設定檔（Config），讓您可以**自訂插件的各項功能**，而不需要修改程式碼。掌握設定檔的修改方法，是管理伺服器的必備技能！
+大部分插件都有設定檔（Config），可以**調整插件的功能**而不用改程式碼。
 </Callout>
 
 # 設定檔基本介紹
@@ -205,37 +205,7 @@ teleport:
 
 ## CMI（多功能插件）
 
-CMI 是功能最完整的多功能插件之一，設定檔位於 `plugins/CMI/`。
-
-**傳送設定** - `config.yml`
-```yaml
-Teleportation:
-  # 傳送請求超時時間（秒）
-  Tpa:
-    Time: 60
-  
-  # 傳送前的延遲（秒）
-  Delay: 3
-  
-  # 傳送冷卻時間（秒）
-  Cooldown: 5
-  
-  # 移動時取消傳送
-  CancelOnMove: true
-```
-
-**經濟設定** - `config.yml`
-```yaml
-Economy:
-  # 新玩家起始金額
-  StartingBalance: 1000.0
-  
-  # 金錢顯示格式
-  MoneyFormat: '#,##0.00'
-  
-  # 最大金額
-  MaxBalance: 10000000000000
-```
+CMI 的設定分成很多檔案，位於 `plugins/CMI/`（例如 `config.yml` 與 `Settings` 資料夾）。各項設定的位置請參考 CMI 的官方 Wiki，改完用 `/cmi reload` 重新載入。
 
 ## EssentialsX
 
@@ -272,11 +242,11 @@ WorldGuard 的設定檔位於 `plugins/WorldGuard/`。
 
 **全域設定** - `config.yml`
 ```yaml
-# 是否啟用建築權限
+# 是否改用權限節點控制建築（一般不需要開啟）
 build-permission-nodes:
   enable: false
 
-# 高度 Y 座標限制
+# 每位玩家最多能擁有的區域數量
 max-region-count-per-player:
   default: 7    # 預設每人最多 7 個領地
 ```

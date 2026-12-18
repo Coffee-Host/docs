@@ -1,21 +1,7 @@
-import { defineConfig, defineDocs } from 'fumadocs-mdx/config';
-import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
+import { defineConfig } from 'fumadocs-mdx/config';
 
-// You can customize Zod schemas for frontmatter and `meta.json` here
-// see https://fumadocs.dev/docs/mdx/collections
-export const docs = defineDocs({
-  dir: 'content/docs',
-  docs: {
-    schema: pageSchema,
-    postprocess: {
-      includeProcessedMarkdown: true,
-    },
-  },
-  meta: {
-    schema: metaSchema,
-  },
-});
-
+// 只放全域設定（例如 MDX 外掛）；文件集合在 lib/source.ts 用 Macro API 定義。
+// see https://fumadocs.dev/docs/mdx
 export default defineConfig({
   mdxOptions: {
     // MDX options

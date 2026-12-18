@@ -6,14 +6,13 @@
     "build": "next build",
     "dev": "next dev",
     "start": "next start",
-    "types:check": "fumadocs-mdx && next typegen && tsc --noEmit",
-    "postinstall": "fumadocs-mdx"
+    "types:check": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@orama/tokenizers": "^3.1.18",
-    "fumadocs-core": "16.8.10",
-    "fumadocs-mdx": "15.0.4",
-    "fumadocs-ui": "16.8.10",
+    "fumadocs-core": "17.0.2",
+    "fumadocs-mdx": "16.1.5",
+    "fumadocs-ui": "17.0.2",
     "lucide-react": "^1.14.0",
     "next": "16.5.3",
     "react": "^19.2.6",

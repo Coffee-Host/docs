@@ -2,5 +2,9 @@
   "title": "安裝教學",
   "icon": "HardDriveDownload",
   "defaultOpen": true,
-  "pages": ["plugin", "mod"]
+  "pages": [
+    "plugin",
+    "mod",
+    "modpack"
+  ]
 }

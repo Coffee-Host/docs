@@ -4,6 +4,7 @@
   "defaultOpen": false,
   "pages": [
     "upload",
+    "large-files",
     "edit",
     "move",
     "backup"

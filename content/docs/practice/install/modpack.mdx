@@ -1,0 +1,88 @@
+---
+title: 安裝整合包與地圖
+description: 把 CurseForge、Modrinth 等整合包或現成地圖架到 Minecraft Java 版伺服器上。
+icon: Package
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+
+整合包（模組包）是一整組搭配好的模組與設定。和[單獨安裝模組](/docs/practice/install/mod)不同，整合包要先把伺服器的核心與版本設定成和整合包一致，再把整合包的伺服器檔案放上去。只要照順序做，大部分整合包都能順利開起來。
+
+## 先分清楚：伺服器包與客戶端包
+
+| | 伺服器包（Server Pack） | 客戶端包（Client Pack） |
+|---|---|---|
+| 給誰用 | 架伺服器用 | 玩家在自己電腦上玩 |
+| 內容 | 只有伺服器需要的模組，常附啟動檔 | 含光影、介面、小地圖等只在玩家電腦執行的模組 |
+| 能不能直接放上伺服器 | ✅ 可以 | ❌ 不行，會讓伺服器崩潰 |
+
+在整合包的下載頁（CurseForge 的「Files」或 Modrinth 的版本列表）找標示 **Server Pack** 或「伺服器檔案」的下載。
+
+<Callout type="warn">
+**只有客戶端包怎麼辦？**
+有些整合包沒有提供伺服器包。這時要從客戶端包挑出伺服器能用的模組，並移除只能在玩家電腦執行的模組（例如光影、小地圖、介面美化類），難度較高。不確定時可以開客服單詢問。
+</Callout>
+
+## 安裝步驟
+
+<Steps>
+<Step>
+**確認整合包需要的版本**
+記下整合包的 **Minecraft 版本**、**載入器**（Forge、NeoForge、Fabric 或 Quilt）與**載入器版本**。通常寫在下載頁，或伺服器包裡的 `run.sh`、說明檔。例如伺服器包裡有 `libraries/net/minecraftforge/forge/1.20.1-47.4.0/`，代表 Minecraft 1.20.1、Forge 47.4.0。
+</Step>
+<Step>
+**備份原本的資料**
+如果伺服器上已經有存檔，先建立一份[備份](/docs/panel/manage/backup)。
+</Step>
+<Step>
+**切換核心並填入版本**
+到控制面板的[啟動設定](/docs/panel/config/startup)切換到對應的核心，並填入版本。版本格式要照欄位說明填寫，常見的錯誤：
+
+| 核心 | 版本欄位怎麼填 | 常見錯誤 |
+|---|---|---|
+| Forge | 「Minecraft 版本-Forge 版本」，例如 `1.20.1-47.4.0` | 只填 `47.4.0`，安裝會失敗 |
+| NeoForge | 只填 NeoForge 版本，例如 `21.1.77` | 填成 Minecraft 版本 `1.21.1`，或多加 `neoforge-` 前綴 |
+| Fabric | Minecraft 版本與 Fabric Loader 版本分開填 | 只改 Minecraft 版本、Loader 沒改 |
+| Quilt | Minecraft 版本要填確切版本，例如 `1.20.1` | 填 `latest` |
+
+同時確認 **Java 版本**：Minecraft 1.16.5 以前用 Java 8；1.17 用 Java 16；1.18～1.20.4 用 Java 17；1.20.5 以後用 Java 21。Java 版本不對時，伺服器會出現 `UnsupportedClassVersionError` 或提示需要更新的 Java。
+</Step>
+<Step>
+**重新安裝核心**
+在設定頁按「重新安裝伺服器」，讓系統下載對應版本的核心檔案。Forge 與 NeoForge 在 1.17 以後會產生啟動需要的 `unix_args.txt`。重新安裝**不會刪除您的存檔**，但仍建議先備份。
+</Step>
+<Step>
+**上傳並放好整合包檔案**
+把伺服器包上傳到伺服器（大型檔案請參考[大型檔案上傳與解壓縮](/docs/panel/manage/large-files)），在獨立資料夾解壓縮後，把有 `mods`、`config` 的那一層**裡面的內容**移到伺服器根目錄。不要覆蓋重新安裝產生的 `libraries` 資料夾與 `unix_args.txt`。
+</Step>
+<Step>
+**同意 EULA 並啟動**
+啟動前需要同意 [Minecraft EULA](https://aka.ms/MinecraftEULA)（`eula.txt` 裡是 `eula=true`）。大型整合包第一次啟動可能要好幾分鐘，看到主控台出現 `Done` 才算開好。
+</Step>
+</Steps>
+
+## 安裝現成地圖
+
+1. 先關閉伺服器並[備份](/docs/panel/manage/backup)原本的世界。
+2. 把地圖的資料夾內容放進伺服器的 `world` 資料夾（或 `server.properties` 裡 `level-name` 指定的資料夾）。地圖資料夾裡應該直接看得到 `level.dat` 與 `region` 資料夾。
+3. 地圖檔案很大時，用 [SFTP](/docs/panel/common/sftp) 或先壓縮成 `.zip` 再上傳。
+4. 確認地圖的 Minecraft 版本和伺服器相同或較舊；用比伺服器新的版本做的地圖可能無法開啟。
+
+## 常見問題
+
+| 狀況 | 可能原因與處理 |
+|---|---|
+| 伺服器開得起來，但遊戲裡沒有模組內容 | 只切換了核心，沒有放整合包的伺服器檔案；回到上傳步驟 |
+| 啟動時出現 `Missing data pack`、`Failed to load datapacks` | 模組沒放齊（例如 `mods` 是空的或少了一部分），重新檢查整合包內容 |
+| 一啟動就崩潰，錯誤提到 `client` 或 `invalid dist` | 放進了客戶端專用模組，從錯誤訊息找出模組名稱並移除 |
+| 主控台出現 `could not open unix_args.txt` | 版本欄位格式錯誤，修正後重新安裝 |
+| 開到一半出現記憶體不足或退出代碼 137 | 整合包需要的記憶體超過方案上限，可考慮[升級方案](/docs/store/services/upgrade) |
+| 玩家進不去，說模組不一致 | 玩家電腦上的整合包版本要和伺服器完全相同 |
+
+<Callout type="info">
+**需要代裝？**
+不熟悉這些步驟也沒關係，可以開啟售後服務客服單詢問代裝。費用依整合包的內容與是否提供伺服器包而定，由客服評估後報價。
+</Callout>
+
+{/* 待擁有者確認：「重新安裝不會刪除存檔」依 Pterodactyl 安裝腳本行為與客服單紀錄整理；各 Egg 的版本欄位名稱以面板實際顯示為準。 */}

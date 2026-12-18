@@ -8,7 +8,7 @@ import { Callout } from "fumadocs-ui/components/callout";
 import { Step, Steps } from "fumadocs-ui/components/steps";
 
 <Callout title="什麼是經濟系統？">
-經濟系統讓玩家可以**賺取和使用遊戲幣**，用於購買物品、交易、領地費用等。一個完善的經濟系統可以讓伺服器更有趣、更有活力！
+經濟系統讓玩家可以**賺取和使用遊戲幣**，用於購買物品、交易、領地費用等。金錢的來源和用途設計得好，玩家會更有目標。
 </Callout>
 
 # 經濟系統架構
@@ -82,31 +82,7 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
 
 ## 啟用經濟功能
 
-編輯 `plugins/CMI/config.yml`：
-
-```yaml
-Economy:
-  # 啟用 CMI 經濟（會自動註冊到 Vault）
-  Enabled: true
-  
-  # 新玩家起始金額
-  StartingBalance: 1000.0
-  
-  # 金錢顯示格式
-  MoneyFormat: '#,##0.00'
-  
-  # 貨幣符號
-  CurrencySymbol: '$'
-  
-  # 符號位置（true = 前面 $100，false = 後面 100$）
-  SuffixSymbol: false
-  
-  # 最大金額上限
-  MaxBalance: 10000000000000
-  
-  # 允許負數餘額
-  AllowNegativeBalance: false
-```
+CMI 的經濟功能在它自己的設定檔裡開啟（例如起始金額、貨幣符號），詳細位置請參考 CMI 官方 Wiki。開啟後 CMI 會自動透過 Vault 提供經濟功能給其他插件。
 
 ## 經濟指令
 
@@ -143,7 +119,7 @@ max-money: 10000000000000
 # 最小金額（負數表示可以欠債）
 min-money: 0
 
-# 是否在餘額不足時顯示確切金額
+# 是否把經濟交易寫進記錄檔
 economy-log-enabled: false
 ```
 
@@ -177,7 +153,7 @@ ChestShop 讓玩家用箱子建立自己的商店。
     ```
     第一行：留空（會自動填入玩家名稱）
     第二行：數量
-    第三行：B 買價 : S 賣價
+    第三行：B 買價 : 賣價 S
     第四行：物品名稱或 ?
     ```
 
@@ -185,7 +161,7 @@ ChestShop 讓玩家用箱子建立自己的商店。
     ```
     [空白]
     64
-    B 100 : S 50
+    B 100 : 50 S
     Diamond
     ```
 
@@ -211,7 +187,7 @@ ChestShop 讓玩家用箱子建立自己的商店。
 |------|------|------|
 | 第一行 | 玩家名稱 | 留空會自動填入，填 `Admin` 為管理員商店 |
 | 第二行 | `64` | 每次交易的數量 |
-| 第三行 | `B 100 : S 50` | B=買價、S=賣價，可以只寫其中一個 |
+| 第三行 | `B 100 : 50 S` | B 寫在買價前、S 寫在賣價後，可以只寫其中一個 |
 | 第四行 | `Diamond` | 物品名稱，填 `?` 會自動偵測箱內物品 |
 
 ### 管理員商店
@@ -223,7 +199,7 @@ ChestShop 讓玩家用箱子建立自己的商店。
 ```
 Admin Shop
 64
-B 100 : S 50
+B 100 : 50 S
 Diamond
 ```
 
@@ -241,7 +217,7 @@ ShopGUIPlus 提供漂亮的 GUI 商店介面，但需要付費購買。
 
 # 賺錢方式設定
 
-讓玩家有多種方式賺錢，經濟才會活絡！
+讓玩家有多種方式賺錢，經濟才會流動。
 
 ## 工作/任務插件
 
@@ -260,8 +236,10 @@ Jobs Reborn 讓玩家選擇職業，做對應工作賺錢：
 - 🌾 **農夫**：種田賺錢
 - ⚔️ **獵人**：打怪賺錢
 
+以下只是示意，實際檔案位置與格式依 Jobs Reborn 版本而不同，請以插件自帶的範例設定為準：
+
 ```yaml
-# plugins/Jobs/jobConfig.yml 範例
+# Jobs Reborn 職業設定示意
 Jobs:
   Miner:
     fullname: 礦工

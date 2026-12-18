@@ -1,0 +1,68 @@
+---
+title: Discord 機器人主機
+description: 在 Discord 機器人主機上選擇執行環境、設定啟動檔、安裝套件，以及開不起來時的檢查方式。
+icon: Bot
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+
+Discord 機器人主機讓您的機器人 24 小時在線，不用自己開著電腦。這一頁說明把機器人程式放上主機並讓它跑起來的步驟。
+
+## 架設步驟
+
+<Steps>
+<Step>
+**選擇執行環境（核心）**
+機器人用什麼語言寫，就要選對應的核心，例如 Node.js（discord.js）或 Python（discord.py）。在控制面板的「啟動設定」可以切換核心與版本；選錯核心時程式會無法執行，或出現找不到指令的錯誤。
+</Step>
+<Step>
+**上傳程式檔案**
+在控制面板的**檔案管理**上傳機器人的程式檔案。Discord 機器人主機**不提供 SFTP**，檔案多的話請先在電腦上壓縮成一個 `.zip`，上傳後到檔案管理按右鍵「解壓縮」。
+
+不要上傳 `node_modules` 或 Python 虛擬環境資料夾（例如 `venv`），它們很大，而且在您的電腦上產生的內容不一定能在主機上使用。
+</Step>
+<Step>
+**設定啟動檔（Main File）**
+在「啟動設定」頁面**往下捲動**，找到 **Main File**（啟動檔）欄位，填入機器人的進入點，例如 `index.js`、`bot.js` 或 `main.py`。這個欄位在頁面較下方，第一次找常常會漏看。
+</Step>
+<Step>
+**準備套件清單**
+機器人需要的套件要寫在清單裡，主機才會安裝：
+- Node.js：`package.json` 的 `dependencies`
+- Python：`requirements.txt`
+
+啟動設定裡如果有額外套件或套件清單相關的欄位，也可以在那裡填寫。
+</Step>
+<Step>
+**設定 Token 並啟動**
+機器人的 Token 不要直接寫在程式碼裡，建議放在 `.env` 這類設定檔，再由程式讀取。設定好後按「啟動」，看主控台是否出現機器人登入成功的訊息。
+</Step>
+</Steps>
+
+<Callout type="warn">
+**Token 外洩要立刻重設**
+任何拿到 Token 的人都能控制您的機器人。如果曾經把 Token 貼到公開的地方（包含截圖），請立刻到 Discord Developer Portal 重新產生。
+</Callout>
+
+## 開不起來時
+
+| 主控台出現 | 原因與處理 |
+|---|---|
+| `Cannot find module`、`ModuleNotFoundError` | 缺少套件：確認套件有寫在 `package.json` 或 `requirements.txt`，重新啟動讓主機安裝 |
+| `Cannot find module '/home/container/...'`、找不到檔案 | Main File 填的檔名或路徑不對，對照實際的檔案位置修改 |
+| `SyntaxError`，或語法在您電腦上可以跑 | 主機的 Node.js 或 Python 版本和您開發時不同，到啟動設定換成相同的大版本 |
+| `Permission denied`、退出代碼 `126` | 執行的是編譯好的程式但沒有執行權限，請開客服單協助調整啟動指令 |
+| `Used disallowed intents` | 程式要求的 Intent 沒有在 Discord Developer Portal 開啟，到 Bot 頁面打開對應的 Privileged Gateway Intents |
+| `An invalid token was provided` | Token 錯誤或已重設，換成最新的 Token |
+
+## 常見問題
+
+- **支援語音頻道嗎？** 支援，機器人可以使用語音頻道播放音樂等功能。
+- **可以讓外部連進來（網頁後台、API）嗎？** 機器人主機預設不開放外部連入。需要對外的連接埠或使用自己的網域時，請開客服單詢問加購方式；設定完成後，網域的 A 記錄指向客服提供的 IP。
+- **透過 Cloudflare 出現 521 或 525？** 521 代表 Cloudflare 連不到您的程式，通常是程式監聽的連接埠和設定的不一致；525 是 SSL 設定不相符。請確認程式監聽的連接埠，並檢查 Cloudflare 的 SSL 模式。
+- **需要資料庫？** 主機目前不提供資料庫服務。小型機器人可以用 SQLite 這類存成檔案的資料庫；需要 MySQL 等資料庫時，請使用外部的資料庫服務。
+
+{/* 待擁有者確認：
+  1. 機器人 Egg 是否自動安裝 package.json／requirements.txt 的套件、啟動設定有哪些套件相關欄位，請依面板實際設定補充。
+  2. 對外連接埠與自有網域的加購方式與費用。 */}

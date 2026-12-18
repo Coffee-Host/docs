@@ -6,6 +6,7 @@
     "index",
     "---官方商店---",
     "store/order",
+    "store/order-pending",
     "store/discord",
     "store/account",
     "store/services",

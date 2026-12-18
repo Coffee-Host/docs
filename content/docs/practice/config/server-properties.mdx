@@ -8,7 +8,7 @@ import { Callout } from "fumadocs-ui/components/callout";
 import { Step, Steps } from "fumadocs-ui/components/steps";
 
 <Callout title="什麼是 server.properties？">
-`server.properties` 是 **Minecraft 伺服器最重要的設定檔**，控制伺服器的基本行為和遊戲規則。所有類型的 Minecraft 伺服器（Paper、Forge、Fabric 等）都會使用這個設定檔。
+`server.properties` 是 **Minecraft 伺服器的主要設定檔**，控制伺服器的基本行為與遊戲規則。所有類型的 Minecraft 伺服器（Paper、Forge、Fabric 等）都會使用這個設定檔。
 </Callout>
 
 # 設定檔位置
@@ -79,7 +79,7 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
 | `max-players` | 20 | 最大玩家人數 | 根據記憶體調整 |
 | `online-mode` | true | 正版驗證 | true（正版）/ false（盜版） |
 | `white-list` | false | 白名單模式 | 私人伺服器設 true |
-| `server-port` | 25565 | 伺服器端口 | 通常不需修改 |
+| `server-port` | 25565 | 伺服器連接埠 | 由面板自動設定，請不要修改 |
 
 ### MOTD（伺服器描述）設定
 
@@ -119,7 +119,7 @@ online-mode=false
 ```
 
 <Callout type="warn" title="盜版伺服器注意">
-如果設定 `online-mode=false`，強烈建議安裝 **AuthMe** 登入插件，否則任何人都可以冒充其他玩家！
+設定 `online-mode=false` 時，請安裝 **AuthMe** 這類登入插件，否則任何人都能用別人的名稱登入。
 </Callout>
 
 ## 🎮 遊戲規則設定

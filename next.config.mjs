@@ -1,4 +1,5 @@
 import { createMDX } from 'fumadocs-mdx/next';
+import { movedPages } from './lib/redirects.mjs';
 
 const withMDX = createMDX();
 
@@ -12,6 +13,7 @@ const config = {
         destination: '/docs',
         permanent: true,
       },
+      ...movedPages,
     ];
   },
 };

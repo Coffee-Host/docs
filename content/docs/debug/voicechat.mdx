@@ -1,0 +1,75 @@
+---
+title: 語音模組連不上
+description: Minecraft 語音模組 Simple Voice Chat 顯示斷線圖示、連不上或時好時壞時的設定方式。
+icon: Mic
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+
+玩家進得了伺服器，但 **Simple Voice Chat** 顯示斷線圖示，多半是語音的連接埠或位址還沒設定。語音走的是 UDP，和一般的遊戲連線不同，需要另外指定位址。
+
+<Callout type="info" title="開始之前">
+伺服器和每位玩家的遊戲都要安裝 Simple Voice Chat。伺服器至少要帶著模組啟動過一次，才會產生設定檔。
+</Callout>
+
+## 設定步驟
+
+<Steps>
+<Step>
+
+### 查看可用的連接埠
+
+在控制面板選擇您的伺服器，進入「網路」頁，記下分配給這台伺服器的連接埠。
+
+如果有第二個連接埠，請把它留給語音使用，例如遊戲用 `25565`、語音用 `25566`。
+
+</Step>
+<Step>
+
+### 關閉伺服器並開啟設定檔
+
+先關閉伺服器，再到「檔案」頁開啟 `voicechat-server.properties`：
+
+| 伺服器類型 | 位置 |
+|---|---|
+| Fabric、Forge、NeoForge | `config/voicechat/` |
+| Paper、Spigot | `plugins/voicechat/` |
+
+</Step>
+<Step>
+
+### 修改連接埠與語音位址
+
+找到下面兩行，改成您的語音連接埠。以 `25566` 為例：
+
+```properties
+port=25566
+voice_host=udp.cfh.tw:25566
+```
+
+兩行的連接埠要一樣，而且必須是「網路」頁列出的連接埠。預設的 `24454` 通常沒有分配給您的伺服器，不改就連不上。
+
+</Step>
+<Step>
+
+### 儲存並啟動伺服器
+
+啟動完成後進入遊戲，確認斷線圖示已經消失。
+
+</Step>
+</Steps>
+
+<Callout type="warn" title="只有一個連接埠時">
+語音可以和遊戲共用同一個連接埠，但模組官方不建議這樣做，可能造成伺服器當機。要共用時，請先確認 `server.properties` 裡是 `enable-query=false`。如果伺服器因為連接埠被佔用而無法啟動，請改用另一個連接埠。
+</Callout>
+
+## 還是連不上
+
+- **所有人都連不上**：再確認一次兩行的連接埠相同，而且修改後有重新啟動伺服器。
+- **只有部分玩家連不上**：請那位玩家改用手機熱點等其他網路試試，並對 `udp.cfh.tw` 做 [MTR 測試](/docs/debug/mtr)。
+- **改完後更多人連不上**：先把 `voice_host` 改回原本的值。
+
+仍然無法解決時，請到 Discord 開啟客服單，附上設定檔內容、MTR 結果的完整截圖，以及連不上的玩家使用的電信業者。
+
+各項設定的完整說明請參考 [Simple Voice Chat 官方文件](https://modrepo.de/minecraft/voicechat/wiki/server_config)（英文）。

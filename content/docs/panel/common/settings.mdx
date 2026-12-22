@@ -6,11 +6,20 @@ icon: Settings
 
 import { Callout } from "fumadocs-ui/components/callout";
 
+<Callout type="info">控制面板已更新版本，截圖中的按鈕名稱與位置可能和您看到的略有不同，請以文字說明為準。</Callout>
+
 左上方顯示了 SFTP 連線資訊，點擊「啟動 SFTP」可以用電腦上的 SFTP 工具連線，詳情請見 [SFTP 教學](/docs/panel/common/sftp)。
 ![圖片](/images/panel/common/settings/sftp.png)
 
 右上方顯示了伺服器資訊，修改後點擊「儲存」保存。
 ![圖片](/images/panel/common/settings/about.png)
 
-點擊右下方「重新安裝伺服器」可以重新執行伺服器的安裝程序。
+點擊右下方「重新安裝伺服器」可以重新執行伺服器的安裝程序。伺服器會停止，過程中可能刪除或修改部分檔案，請先備份。
 ![圖片](/images/panel/common/settings/reinstall.png)
+
+## 更換 Egg（伺服器類型）
+
+這一頁也可以按「更換 Egg」，自己切換伺服器類型，例如從 Paper 換成 Forge 或 Fabric。可以換成哪些類型依您目前的伺服器而定。
+
+- 更換後，啟動變數會重設為新類型的預設值，請到「啟動」頁確認版本。
+- 勾選「重新安裝伺服器」會執行新類型的安裝程式，現有檔案可能被刪除或覆寫，請先備份。

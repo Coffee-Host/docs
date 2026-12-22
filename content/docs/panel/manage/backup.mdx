@@ -1,6 +1,6 @@
 ---
 title: 備份
-description: 管理與恢復備份。
+description: 管理與還原備份。
 icon: ArchiveRestore
 ---
 
@@ -11,6 +11,8 @@ import { Callout } from "fumadocs-ui/components/callout";
 <Callout title="警告" type="warn">
 	需要在商店加購備份空間才能使用這個功能。
 </Callout>
+
+<Callout type="info">控制面板已更新版本，截圖中的按鈕名稱與位置可能和您看到的略有不同，請以文字說明為準。</Callout>
 
 # 建立備份
 <Steps>
@@ -24,9 +26,11 @@ import { Callout } from "fumadocs-ui/components/callout";
 
     </Step>
     <Step>
-    ### 建立備份
+    ##<Callout type="info">控制面板已更新版本，截圖中的按鈕名稱與位置可能和您看到的略有不同，請以文字說明為準。</Callout>
 
-    點擊「建立備份」開始建立。
+# 建立備份
+
+    點擊「新增備份」開始建立。
 
 ![圖片](/images/panel/manage/backup/create.png)
 
@@ -39,22 +43,22 @@ import { Callout } from "fumadocs-ui/components/callout";
 </Step>
 </Steps>
 
-# 回復備份
+# 還原備份
 <Steps>
 	<Step>
   
 		### 點擊「...」
     
-    點擊之後可以根據您的需求進行下載、回復、鎖定、刪除等操作。
+    點擊之後可以根據您的需求進行下載、還原、鎖定、刪除等操作。
 
 
 ![圖片](/images/panel/manage/backup/restore.png)
 
     </Step>
     <Step>
-    ### 回復備份
+    ### 還原備份
 
-    點擊「回復」後可決定是否清除原先資料，確定後按「Restore」。
+    點擊「還原」後，可以勾選「還原備份前先刪除所有檔案。」決定是否清除原本的資料，再按「還原」。還原期間伺服器會停止，完成前無法操作電源、檔案與其他備份。
 
 ![圖片](/images/panel/manage/backup/confirm.png)
 

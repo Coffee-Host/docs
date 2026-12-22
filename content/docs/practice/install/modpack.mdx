@@ -24,12 +24,26 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 有些整合包沒有提供伺服器包。這時要從客戶端包挑出伺服器能用的模組，並移除只能在玩家電腦執行的模組（例如光影、小地圖、介面美化類），難度較高。不確定時可以開客服單詢問。
 </Callout>
 
-## 安裝步驟
+## 最簡單的方法：用面板的「內容安裝」
+
+Minecraft 伺服器的控制面板有「**內容安裝**」頁，可以搜尋 CurseForge 與 Modrinth 的模組包並直接安裝：
+
+1. 先建立一份[備份](/docs/panel/manage/backup)，或把世界壓縮後下載。
+2. 打開「內容安裝」，類型選「模組包」，搜尋名稱後按「安裝」並選擇版本。
+3. 等進度跑完再開機。安裝時會自動關閉伺服器，並換成模組包需要的伺服器類型與版本。
+
+和模組包衝突的舊檔案（包含原本的 `mods`）不會刪除，會移到根目錄的 `_backup-日期-時間` 資料夾，確認沒問題後可以自行刪除。
+
+<Callout type="info">
+CurseForge 的模組包要作者有提供伺服器包才能這樣安裝，另外目前不支援 Quilt 模組包。找不到可安裝的版本時，請照下面的步驟手動安裝。
+</Callout>
+
+## 手動安裝步驟
 
 <Steps>
 <Step>
 **確認整合包需要的版本**
-記下整合包的 **Minecraft 版本**、**載入器**（Forge、NeoForge、Fabric 或 Quilt）與**載入器版本**。通常寫在下載頁，或伺服器包裡的 `run.sh`、說明檔。例如伺服器包裡有 `libraries/net/minecraftforge/forge/1.20.1-47.4.0/`，代表 Minecraft 1.20.1、Forge 47.4.0。
+記下整合包的 **Minecraft 版本**、**載入器**（Forge、NeoForge 或 Fabric；面板目前沒有 Quilt 核心）與**載入器版本**。通常寫在下載頁，或伺服器包裡的 `run.sh`、說明檔。例如伺服器包裡有 `libraries/net/minecraftforge/forge/1.20.1-47.4.0/`，代表 Minecraft 1.20.1、Forge 47.4.0。
 </Step>
 <Step>
 **備份原本的資料**
@@ -37,14 +51,13 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 </Step>
 <Step>
 **切換核心並填入版本**
-到控制面板的[啟動設定](/docs/panel/config/startup)切換到對應的核心，並填入版本。版本格式要照欄位說明填寫，常見的錯誤：
+到控制面板的「設定」頁按「更換 Egg」切換到對應的核心，再到[「啟動」頁](/docs/panel/config/startup)填入版本。版本格式要照欄位說明填寫，常見的錯誤：
 
 | 核心 | 版本欄位怎麼填 | 常見錯誤 |
 |---|---|---|
 | Forge | 「Minecraft 版本-Forge 版本」，例如 `1.20.1-47.4.0` | 只填 `47.4.0`，安裝會失敗 |
 | NeoForge | 只填 NeoForge 版本，例如 `21.1.77` | 填成 Minecraft 版本 `1.21.1`，或多加 `neoforge-` 前綴 |
 | Fabric | Minecraft 版本與 Fabric Loader 版本分開填 | 只改 Minecraft 版本、Loader 沒改 |
-| Quilt | Minecraft 版本要填確切版本，例如 `1.20.1` | 填 `latest` |
 
 同時確認 **Java 版本**：Minecraft 1.16.5 以前用 Java 8；1.17 用 Java 16；1.18～1.20.4 用 Java 17；1.20.5 以後用 Java 21。Java 版本不對時，伺服器會出現 `UnsupportedClassVersionError` 或提示需要更新的 Java。
 </Step>

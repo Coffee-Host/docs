@@ -1,5 +1,5 @@
 ---
-title: 排程
+title: 排程任務
 description: 設定定時自動執行的工作，例如每天自動重啟或定期備份。
 icon: CalendarClock
 ---
@@ -7,33 +7,35 @@ icon: CalendarClock
 import { Callout } from "fumadocs-ui/components/callout";
 import { Step, Steps } from "fumadocs-ui/components/steps";
 
+<Callout type="info">控制面板已更新版本，截圖中的按鈕名稱與位置可能和您看到的略有不同，請以文字說明為準。</Callout>
+
 <Steps>
     <Step>
-    在面板選擇「排程」
+    在面板選擇「排程任務」
     ![圖片](/images/panel/config/schedules/schedules.png)
     </Step>
     <Step>
-    點擊「創建排程」
+    點擊「新增排程任務」
     ![圖片](/images/panel/config/schedules/create.png)
     </Step>
     <Step>
-    設定排程可以開啟「顯示快速參考指令表」來參考
+    填入名稱與執行時間（Cron 語法），可以參考畫面上的「範例」與「特殊字元」說明
     ![圖片](/images/panel/config/schedules/open.png)
     </Step>
     <Step>
-    設定完成後點擊「創建排程」
+    設定完成後點擊「建立排程任務」
     ![圖片](/images/panel/config/schedules/create2.png)
     </Step>
     <Step>
-    點擊「管理排程」
+    點擊剛建立的排程任務
     ![圖片](/images/panel/config/schedules/manage.png)
     </Step>
     <Step>
-    點擊「新工作」
+    點擊「新增任務」
     ![圖片](/images/panel/config/schedules/new.png)
     </Step>
     <Step>
-    設定完成後點擊「創建任務」
+    設定完成後點擊「建立任務」
     ![圖片](/images/panel/config/schedules/create-task.png)
     </Step>
 </Steps>
@@ -43,4 +45,4 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
 
     - 排程設定為 0 0 * * *
     - 任務動作選擇「傳送電源操作」
-    - 負載選擇「重啟伺服器」
+    - 電源操作選擇重新啟動

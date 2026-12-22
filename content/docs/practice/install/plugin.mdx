@@ -48,6 +48,10 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
 - ✅ 只從上述官方平台下載
 </Callout>
 
+<Callout type="info" title="可以從面板直接安裝">
+Minecraft 伺服器的面板有「**內容安裝**」頁，類型選「外掛」後就能搜尋並直接安裝，不用自己下載再上傳。安裝完成後重新啟動伺服器才會生效。下面是手動安裝的方法。
+</Callout>
+
 # 安裝插件教學
 
 <Steps>
@@ -74,7 +78,7 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
 
     ### 步驟二：上傳插件到伺服器
 
-    1. 前往面板的「**檔案管理**」頁面
+    1. 前往面板的「**檔案**」頁面
     2. 進入 `plugins` 資料夾（如果沒有，請先啟動一次伺服器）
     3. 點擊「**上傳**」按鈕
     4. 選擇剛才下載的 `.jar` 檔案並上傳
@@ -138,7 +142,7 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
 | **版本不相容** | 控制台顯示 unsupported version | 下載支援您伺服器版本的插件 |
 | **缺少依賴插件** | 顯示 missing dependency | 安裝缺少的依賴插件（如 Vault） |
 | **檔案損壞** | 顯示 invalid plugin | 重新下載插件檔案 |
-| **Java 版本問題** | 顯示 class version error | 更新 Java 版本（啟動設定） |
+| **Java 版本問題** | 顯示 class version error | 更新 Java 版本（「啟動」頁） |
 | **插件衝突** | 伺服器崩潰或異常 | 逐一排查最近安裝的插件 |
 
 ## 如何查看錯誤訊息？

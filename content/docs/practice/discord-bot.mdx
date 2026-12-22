@@ -14,17 +14,17 @@ Discord 機器人主機讓您的機器人 24 小時在線，不用自己開著�
 <Steps>
 <Step>
 **選擇執行環境（核心）**
-機器人用什麼語言寫，就要選對應的核心，例如 Node.js（discord.js）或 Python（discord.py）。在控制面板的「啟動設定」可以切換核心與版本；選錯核心時程式會無法執行，或出現找不到指令的錯誤。
+機器人用什麼語言寫，就要選對應的核心，例如 Node.js（discord.js）或 Python（discord.py）。在控制面板的「設定」頁可以更換 Egg（核心），「啟動」頁可以換版本；選錯核心時程式會無法執行，或出現找不到指令的錯誤。
 </Step>
 <Step>
 **上傳程式檔案**
-在控制面板的**檔案管理**上傳機器人的程式檔案。Discord 機器人主機**不提供 SFTP**，檔案多的話請先在電腦上壓縮成一個 `.zip`，上傳後到檔案管理按右鍵「解壓縮」。
+在控制面板的「**檔案**」頁上傳機器人的程式檔案。Discord 機器人主機**不提供 SFTP**，檔案多的話請先在電腦上壓縮成一個 `.zip`，上傳後在同一頁對壓縮檔選「解壓縮」。
 
 不要上傳 `node_modules` 或 Python 虛擬環境資料夾（例如 `venv`），它們很大，而且在您的電腦上產生的內容不一定能在主機上使用。
 </Step>
 <Step>
 **設定啟動檔（Main File）**
-在「啟動設定」頁面**往下捲動**，找到 **Main File**（啟動檔）欄位，填入機器人的進入點，例如 `index.js`、`bot.js` 或 `main.py`。這個欄位在頁面較下方，第一次找常常會漏看。
+在「啟動」頁面**往下捲動**，找到 **Main File**（啟動檔）欄位，填入機器人的進入點，例如 `index.js`、`bot.js` 或 `main.py`。這個欄位在頁面較下方，第一次找常常會漏看。
 </Step>
 <Step>
 **準備套件清單**
@@ -32,7 +32,7 @@ Discord 機器人主機讓您的機器人 24 小時在線，不用自己開著�
 - Node.js：`package.json` 的 `dependencies`
 - Python：`requirements.txt`
 
-啟動設定裡如果有額外套件或套件清單相關的欄位，也可以在那裡填寫。
+「啟動」頁如果有額外套件或套件清單相關的欄位，也可以在那裡填寫。
 </Step>
 <Step>
 **設定 Token 並啟動**
@@ -51,7 +51,7 @@ Discord 機器人主機讓您的機器人 24 小時在線，不用自己開著�
 |---|---|
 | `Cannot find module`、`ModuleNotFoundError` | 缺少套件：確認套件有寫在 `package.json` 或 `requirements.txt`，重新啟動讓主機安裝 |
 | `Cannot find module '/home/container/...'`、找不到檔案 | Main File 填的檔名或路徑不對，對照實際的檔案位置修改 |
-| `SyntaxError`，或語法在您電腦上可以跑 | 主機的 Node.js 或 Python 版本和您開發時不同，到啟動設定換成相同的大版本 |
+| `SyntaxError`，或語法在您電腦上可以跑 | 主機的 Node.js 或 Python 版本和您開發時不同，到「啟動」頁換成相同的大版本 |
 | `Permission denied`、退出代碼 `126` | 執行的是編譯好的程式但沒有執行權限，請開客服單協助調整啟動指令 |
 | `Used disallowed intents` | 程式要求的 Intent 沒有在 Discord Developer Portal 開啟，到 Bot 頁面打開對應的 Privileged Gateway Intents |
 | `An invalid token was provided` | Token 錯誤或已重設，換成最新的 Token |
